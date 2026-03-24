@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vCard Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <body
+    class="min-h-full bg-[#f7f7f5] font-sans text-zinc-900 antialiased"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <header class="mb-10 text-center lg:text-left">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
+        >
+          vCard 3.0
+        </p>
+        <h1
+          class="mt-2 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl"
+        >
+          Contact card builder
+        </h1>
+        <p class="mt-2 max-w-xl text-sm text-zinc-500">
+          Fill in what you like — everything is optional. Preview updates as you
+          type; download a standard
+          <code class="rounded bg-zinc-200/60 px-1 text-xs">.vcf</code>
+          for your phone or mail app.
+        </p>
+      </header>
+
+      <main
+        class="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16"
+      >
+        <section
+          class="rounded-2xl border border-zinc-200/80 bg-white/80 p-6 shadow-sm shadow-zinc-900/5 backdrop-blur-sm sm:p-8"
+        >
+          <h2 class="sr-only">Contact form</h2>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="name"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                Name
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="name"
+                data-field="name"
+                autocomplete="given-name"
+                placeholder="Ada"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="surname"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                Surname
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="surname"
+                data-field="surname"
+                autocomplete="family-name"
+                placeholder="Lovelace"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="phone"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                Phone
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="phone"
+                data-field="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+1 555 0100"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="email"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                Email
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="email"
+                data-field="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label
+                for="jobTitle"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                Job title
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="jobTitle"
+                data-field="jobTitle"
+                autocomplete="organization-title"
+                placeholder="Engineer"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="linkedin"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                LinkedIn
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="linkedin"
+                data-field="linkedin"
+                type="url"
+                placeholder="https://linkedin.com/in/…"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="instagram"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                Instagram
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="instagram"
+                data-field="instagram"
+                type="url"
+                placeholder="https://instagram.com/…"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="github"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                GitHub
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="github"
+                data-field="github"
+                type="url"
+                placeholder="https://github.com/…"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+            <div>
+              <label
+                for="twitter"
+                class="mb-1.5 block text-xs font-medium tracking-wide text-zinc-500"
+              >
+                X (Twitter)
+                <span class="ml-1 font-normal text-zinc-400">(optional)</span>
+              </label>
+              <input
+                id="twitter"
+                data-field="twitter"
+                type="url"
+                placeholder="https://x.com/…"
+                class="field-input w-full rounded-xl border border-zinc-200/80 bg-white px-3.5 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-900/5"
+              />
+            </div>
+          </div>
+        </section>
+
+        <aside class="lg:pt-2">
+          <h2
+            class="mb-4 text-center text-xs font-semibold uppercase tracking-wider text-zinc-400 lg:text-right"
+          >
+            Live preview
+          </h2>
+          <div class="flex justify-center lg:justify-end">
+            <div class="relative w-[280px] shrink-0">
+              <div
+                class="absolute -inset-px rounded-[2rem] bg-gradient-to-b from-zinc-200 to-zinc-300/80"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="relative overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-zinc-100 p-3 shadow-xl shadow-zinc-900/10"
+              >
+                <div
+                  class="mx-auto mb-3 h-5 w-16 rounded-full bg-zinc-300/90"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-900/5"
+                >
+                  <div class="flex items-start gap-3">
+                    <div
+                      id="pv-avatar"
+                      class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-lg font-semibold text-white"
+                    >
+                      ?
+                    </div>
+                    <div class="min-w-0 pt-0.5">
+                      <h2
+                        id="pv-name"
+                        class="truncate text-base font-semibold tracking-tight text-zinc-900"
+                      >
+                        Your name
+                      </h2>
+                      <p
+                        id="pv-subtitle"
+                        class="mt-0.5 truncate text-sm text-zinc-500"
+                      >
+                        Job title
+                      </p>
+                    </div>
+                  </div>
+
+                  <ul
+                    id="pv-contact"
+                    class="mt-5 hidden space-y-2 border-t border-zinc-100 pt-4"
+                  ></ul>
+
+                  <div
+                    id="pv-socials"
+                    class="mt-4 hidden flex-wrap gap-2 border-t border-zinc-100 pt-4"
+                  ></div>
+
+                  <p
+                    id="pv-hint"
+                    class="mt-5 border-t border-zinc-100 pt-4 text-center text-xs text-zinc-400"
+                  >
+                    Add contact details — they appear here live.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="mt-12">
+        <button
+          type="button"
+          id="btn-download"
+          class="w-full rounded-2xl bg-zinc-900 py-4 text-center text-base font-semibold tracking-tight text-white shadow-lg shadow-zinc-900/25 transition hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f7f5] active:scale-[0.99]"
+        >
+          Download VCF
+        </button>
+        <p class="mt-3 text-center text-xs text-zinc-400">
+          Generates vCard version 3.0 (RFC 2426) in your browser — no server.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      ;(function () {
+        function escapeVCardText(value) {
+          return String(value)
+            .replace(/\\/g, '\\\\')
+            .replace(/\n/g, '\\n')
+            .replace(/;/g, '\\;')
+            .replace(/,/g, '\\,')
+        }
+
+        function foldVCardLine(line) {
+          const max = 75
+          if (line.length <= max) return line
+          const parts = []
+          let i = 0
+          while (i < line.length) {
+            const chunk =
+              i === 0 ? line.slice(i, max) : ' ' + line.slice(i, i + max - 1)
+            parts.push(chunk)
+            i += i === 0 ? max : max - 1
+          }
+          return parts.join('\r\n')
+        }
+
+        function buildVCard3(fields) {
+          const first = (fields.name || '').trim()
+          const last = (fields.surname || '').trim()
+          const phone = (fields.phone || '').trim()
+          const email = (fields.email || '').trim()
+          const jobTitle = (fields.jobTitle || '').trim()
+          const fn =
+            [first, last].filter(Boolean).join(' ') || 'Contact'
+
+          const lines = []
+          lines.push('BEGIN:VCARD')
+          lines.push('VERSION:3.0')
+          lines.push('FN:' + escapeVCardText(fn))
+          lines.push('N:' + escapeVCardText(last) + ';' + escapeVCardText(first) + ';;;')
+
+          if (phone) lines.push('TEL;TYPE=CELL:' + escapeVCardText(phone))
+          if (email) lines.push('EMAIL;TYPE=INTERNET:' + escapeVCardText(email))
+          if (jobTitle) lines.push('TITLE:' + escapeVCardText(jobTitle))
+
+          const urls = [
+            { type: 'LinkedIn', value: fields.linkedin },
+            { type: 'Instagram', value: fields.instagram },
+            { type: 'GitHub', value: fields.github },
+            { type: 'X', value: fields.twitter },
+          ]
+          for (let j = 0; j < urls.length; j++) {
+            const u = (urls[j].value || '').trim()
+            if (u) {
+              lines.push(
+                'URL;TYPE=' + urls[j].type + ':' + escapeVCardText(u),
+              )
+            }
+          }
+
+          lines.push('END:VCARD')
+          return lines.map(foldVCardLine).join('\r\n') + '\r\n'
+        }
+
+        function downloadVCard(blob, filename) {
+          const url = URL.createObjectURL(blob)
+          const a = document.createElement('a')
+          a.href = url
+          a.download = filename
+          a.rel = 'noopener'
+          document.body.appendChild(a)
+          a.click()
+          a.remove()
+          URL.revokeObjectURL(url)
+        }
+
+        function vcfFilename(fields) {
+          const parts = [fields.name, fields.surname]
+            .map(function (s) {
+              return (s || '')
+                .trim()
+                .replace(/[^\w\-]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+            })
+            .filter(Boolean)
+          const base = parts.join('-').toLowerCase()
+          return base ? base + '.vcf' : 'contact.vcf'
+        }
+
+        function initials(first, last) {
+          const a = (first || '').trim().charAt(0)
+          const b = (last || '').trim().charAt(0)
+          const s = (a + b).toUpperCase()
+          return s || '?'
+        }
+
+        function getForm() {
+          const inputs = document.querySelectorAll('[data-field]')
+          const o = {}
+          for (let i = 0; i < inputs.length; i++) {
+            const el = inputs[i]
+            o[el.getAttribute('data-field')] = el.value
+          }
+          return o
+        }
+
+        function iconSvg(kind) {
+          const ns = 'http://www.w3.org/2000/svg'
+          const svg = document.createElementNS(ns, 'svg')
+          svg.setAttribute('class', 'h-3.5 w-3.5')
+          svg.setAttribute('fill', 'none')
+          svg.setAttribute('viewBox', '0 0 24 24')
+          svg.setAttribute('stroke', 'currentColor')
+          svg.setAttribute('stroke-width', '2')
+          const path = document.createElementNS(ns, 'path')
+          path.setAttribute('stroke-linecap', 'round')
+          path.setAttribute('stroke-linejoin', 'round')
+          if (kind === 'phone') {
+            path.setAttribute(
+              'd',
+              'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
+            )
+          } else {
+            path.setAttribute(
+              'd',
+              'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+            )
+          }
+          svg.appendChild(path)
+          return svg
+        }
+
+        function renderRow(kind, text) {
+          const li = document.createElement('li')
+          li.className =
+            'flex items-center gap-2 text-xs text-zinc-600'
+          const wrap = document.createElement('span')
+          wrap.className =
+            'flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-100 text-zinc-500'
+          wrap.appendChild(iconSvg(kind))
+          const span = document.createElement('span')
+          span.className = 'truncate'
+          span.textContent = text
+          li.appendChild(wrap)
+          li.appendChild(span)
+          return li
+        }
+
+        function renderPreview(f) {
+          document.getElementById('pv-avatar').textContent = initials(
+            f.name,
+            f.surname,
+          )
+          const displayName =
+            [f.name, f.surname].filter(function (x) {
+              return String(x || '').trim()
+            }).join(' ') || 'Your name'
+          const subtitle = (f.jobTitle || '').trim() || 'Job title'
+          document.getElementById('pv-name').textContent = displayName
+          document.getElementById('pv-subtitle').textContent = subtitle
+
+          const ul = document.getElementById('pv-contact')
+          ul.innerHTML = ''
+          const rows = []
+          if ((f.phone || '').trim())
+            rows.push({ kind: 'phone', value: f.phone.trim() })
+          if ((f.email || '').trim())
+            rows.push({ kind: 'mail', value: f.email.trim() })
+          for (let i = 0; i < rows.length; i++) {
+            ul.appendChild(renderRow(rows[i].kind, rows[i].value))
+          }
+
+          const socialWrap = document.getElementById('pv-socials')
+          socialWrap.innerHTML = ''
+          const socials = [
+            { key: 'linkedin', label: 'LinkedIn', value: f.linkedin },
+            { key: 'instagram', label: 'Instagram', value: f.instagram },
+            { key: 'github', label: 'GitHub', value: f.github },
+            { key: 'twitter', label: 'X', value: f.twitter },
+          ].filter(function (s) {
+            return (s.value || '').trim()
+          })
+          for (let k = 0; k < socials.length; k++) {
+            const chip = document.createElement('span')
+            chip.className =
+              'rounded-full bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600 ring-1 ring-zinc-900/5'
+            chip.textContent = socials[k].label
+            socialWrap.appendChild(chip)
+          }
+
+          const hasContact = rows.length > 0
+          const hasSocial = socials.length > 0
+          ul.classList.toggle('hidden', !hasContact)
+          socialWrap.classList.toggle('hidden', !hasSocial)
+          if (hasSocial) socialWrap.classList.add('flex')
+          else socialWrap.classList.remove('flex')
+
+          const hint = document.getElementById('pv-hint')
+          hint.classList.toggle('hidden', hasContact || hasSocial)
+        }
+
+        function sync() {
+          renderPreview(getForm())
+        }
+
+        document.querySelectorAll('[data-field]').forEach(function (el) {
+          el.addEventListener('input', sync)
+          el.addEventListener('change', sync)
+        })
+
+        document.getElementById('btn-download').addEventListener(
+          'click',
+          function () {
+            const f = getForm()
+            const body = buildVCard3(f)
+            const blob = new Blob([body], {
+              type: 'text/vcard;charset=utf-8',
+            })
+            downloadVCard(blob, vcfFilename(f))
+          },
+        )
+
+        sync()
+      })()
+    </script>
+  </body>
+</html>
